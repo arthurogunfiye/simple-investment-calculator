@@ -24,10 +24,11 @@ function App() {
     <>
       <Header />
       <UserInput onChange={handleChange} userInput={userData} />
-      {!isUserInputValid && (
+      {isUserInputValid ? (
+        <Results userInput={userData} />
+      ) : (
         <p className='center'>Please enter a duration greater than zero</p>
       )}
-      {isUserInputValid && <Results userInput={userData} />}
     </>
   );
 }
